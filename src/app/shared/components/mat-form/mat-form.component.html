@@ -1,0 +1,160 @@
+
+<div class="container">
+  <mat-card class="library-card">
+    <mat-card-header>
+      <mat-card-title>Library Management System</mat-card-title>
+      <mat-card-subtitle>Register New Book</mat-card-subtitle>
+    </mat-card-header>
+
+    
+    <mat-card-content>
+      <form #libraryForm="ngForm"
+            (ngSubmit)="onAddBook()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Book Name</mat-label>
+          <input matInput
+                 type="text"
+                 name="bookName"
+                 ngModel
+                 required
+                 minlength="3"
+                 #bookName="ngModel">
+          <mat-error *ngIf="bookName.hasError('required')">
+            Book name is required
+          </mat-error>
+
+          <mat-error *ngIf="bookName.hasError('minlength')">
+            Minimum 3 characters required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Author Name</mat-label>
+
+          <input matInput
+                 type="text"
+                 name="authorName"
+                 ngModel
+                 required
+                 #authorName="ngModel">
+
+          <mat-error *ngIf="authorName.hasError('required')">
+            Author name is required
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Book ID -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Book ID</mat-label>
+
+          <input matInput
+                 type="text"
+                 name="bookId"
+                 ngModel
+                 required
+                 #bookId="ngModel">
+
+          <mat-error *ngIf="bookId.hasError('required')">
+            Book ID is required
+          </mat-error>
+        </mat-form-field>
+
+       
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Book Category</mat-label>
+
+          <mat-select name="category" ngModel required
+                      #category="ngModel">
+
+            <mat-option value="Fiction">Fiction</mat-option>
+            <mat-option value="Science">Science</mat-option>
+            <mat-option value="Technology">Technology</mat-option>
+            <mat-option value="Self Help">Self Help</mat-option>
+            <mat-option value="History">History</mat-option>
+
+          </mat-select>
+
+          <mat-error *ngIf="category.hasError('required')">
+            Please select a category
+          </mat-error>
+        </mat-form-field>
+
+       
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Book Price</mat-label>
+
+          <input matInput
+                 type="number"
+                 name="price"
+                 ngModel
+                 required
+                 min="1"
+                 #price="ngModel">
+
+          <mat-error *ngIf="price.hasError('required')">
+            Price is required
+          </mat-error>
+
+          <mat-error *ngIf="price.hasError('min')">
+            Price must be at least 1
+          </mat-error>
+        </mat-form-field>
+
+       
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label >Published Date</mat-label>
+
+          <input matInput
+                 [matDatepicker]="picker"
+                 name="publishedDate"
+                 ngModel
+                 required
+                 
+                 #publishedDate="ngModel">
+
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker">
+          </mat-datepicker-toggle>
+
+          <mat-datepicker #picker></mat-datepicker>
+
+          <mat-error *ngIf="publishedDate.hasError('required')">
+            Published date is required
+          </mat-error>
+        </mat-form-field>
+
+       
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+
+          <textarea matInput
+                    rows="3"
+                    name="description"
+                    ngModel
+                    maxlength="200"
+                    #description="ngModel">
+          </textarea>
+
+          <mat-hint>
+            {{description.value?.length || 0}} / 200
+          </mat-hint>
+        </mat-form-field>
+
+        <button mat-raised-button
+                color="primary"
+                type="submit"
+                [disabled]="libraryForm.invalid">
+          Add Book
+        </button>
+
+        <button mat-button
+                type="reset">
+          Reset
+        </button>
+
+      </form>
+
+    </mat-card-content>
+  </mat-card>
+</div>
